@@ -26,7 +26,10 @@ const fragmentShader = `
   varying vec3 vViewDir;
   void main() {
     float rim = 1.0 - abs(dot(normalize(vNormal), normalize(vViewDir)));
-    float glow = pow(rim, 2.5) * uIntensity;
+    float hex = abs(fract(vNormal.x * 8.0) - 0.5) * abs(fract(vNormal.y * 8.0) - 0.5);
+    float pattern = smoothstep(0.08, 0.02, hex);
+    float glow = pow(rim, 2.2) * uIntensity;
+    glow += pattern * pow(rim, 1.4) * 0.25 * uIntensity;
     gl_FragColor = vec4(uColor, glow);
   }
 `
@@ -37,7 +40,7 @@ export const ShieldBubble = () => {
 
   const uniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color('#33ccff') },
+      uColor: { value: new THREE.Color('#4de2ff') },
       uIntensity: { value: 1.0 },
     }),
     []
@@ -54,7 +57,7 @@ export const ShieldBubble = () => {
 
     if (active && matRef.current) {
       // Pulse the rim brightness while the shield is up
-      const pulse = 0.8 + 0.6 * (0.5 + 0.5 * Math.sin(state.clock.elapsedTime * 6))
+      const pulse = 0.9 + 0.5 * Math.sin(state.clock.elapsedTime * 7)
       matRef.current.uniforms.uIntensity.value = pulse
     }
   })

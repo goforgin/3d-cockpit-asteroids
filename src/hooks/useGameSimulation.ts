@@ -50,6 +50,8 @@ export const useGameSimulation = () => {
       useGameStore.getState().updateShip(hyperspaceResult.ship)
       // Play hyperspace sound
       audioManager.playHyperspace()
+      // Trigger hyperspace flash effect
+      useGameStore.getState().setHyperspaceFlash(Date.now() + 400)
     }
     
     // Update asteroids

@@ -11,6 +11,7 @@ interface GameStore {
   state: GameState
   muted: boolean
   muteFlashUntil: number   // timestamp; show a MUTED/UNMUTED toast until this
+  hyperspaceFlashUntil: number // timestamp; hyperspace flash effect until this
   toggleMute: () => void
   startGame: () => void
   pauseGame: () => void
@@ -34,6 +35,7 @@ interface GameStore {
   setEnemyBullets: (bullets: EnemyBullet[]) => void
   addEnemyBullets: (bullets: EnemyBullet[]) => void
   scheduleNextSaucer: (at: number, largeUsed?: boolean) => void
+  setHyperspaceFlash: (timestamp: number) => void
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -67,6 +69,7 @@ export const useGameStore = create<GameStore>((set) => ({
 
   muted: false,
   muteFlashUntil: 0,
+  hyperspaceFlashUntil: 0,
 
   toggleMute: () => set(() => {
     const muted = audioManager.toggleMute()
@@ -101,7 +104,8 @@ export const useGameStore = create<GameStore>((set) => ({
       waveStartTime: Date.now(),
       nextSaucerAt: Date.now() + SAUCER_LARGE_DELAY * 1000,
       largeSaucerUsed: false,
-    }
+    },
+    hyperspaceFlashUntil: 0,
   }),
   
   pauseGame: () => set((state) => ({
@@ -317,6 +321,8 @@ export const useGameStore = create<GameStore>((set) => ({
       largeSaucerUsed: largeUsed ?? state.state.largeSaucerUsed,
     }
   })),
+  
+  setHyperspaceFlash: (timestamp) => set({ hyperspaceFlashUntil: timestamp }),
   
   spawnExplosion: (position) => set((state) => ({
     state: {

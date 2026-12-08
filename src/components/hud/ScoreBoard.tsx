@@ -47,7 +47,7 @@ export const ScoreBoard = () => {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className={`w-4 h-4 border-2 ${i <= lives ? 'bg-white' : 'bg-transparent'} border-white/50 rounded-sm`}
+              className={`w-4 h-4 border-2 ${i <= lives ? 'bg-white' : 'bg-transparent'} border-white/70 rounded-sm`}
               style={{
                 clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
               }}

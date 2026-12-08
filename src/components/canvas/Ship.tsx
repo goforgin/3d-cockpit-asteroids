@@ -49,7 +49,7 @@ export const Ship = () => {
     <group ref={cockpitRef} name="cockpit">
       <group rotation={[0, Math.PI, 0]}>
         {/* Dim fill only — bright lights here bloomed into a white flare on the dash */}
-        <pointLight position={[0, 0.15, 0.15]} intensity={0.35} distance={2.5} color="#9bb4d0" />
+        <pointLight position={[0, 0.15, 0.15]} intensity={0.3} distance={2.5} color="#9bb4d0" />
 
         {/* Left window pillar */}
         <mesh position={[-0.72, 0.02, 0.4]}>
@@ -73,6 +73,55 @@ export const Ship = () => {
         </mesh>
         <mesh position={[0.68, 0.32, 0.4]} rotation={[0, 0, -0.6]}>
           <boxGeometry args={[0.16, 0.05, 0.09]} />
+          {frameMat}
+        </mesh>
+
+        {/* Rivet/detail boxes on left pillar */}
+        <mesh position={[-0.72, 0.18, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+        <mesh position={[-0.72, 0.02, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+        <mesh position={[-0.72, -0.14, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+
+        {/* Rivet/detail boxes on right pillar */}
+        <mesh position={[0.72, 0.18, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+        <mesh position={[0.72, 0.02, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+        <mesh position={[0.72, -0.14, 0.45]} rotation={[0, 0, Math.PI / 2]}>
+          <boxGeometry args={[0.02, 0.08, 0.02]} />
+          <meshStandardMaterial color="#0a0c10" emissive="#00ffcc" emissiveIntensity={0.8} toneMapped={false} />
+        </mesh>
+
+        {/* Translucent canopy glass */}
+        <mesh position={[0, 0.05, 0.55]}>
+          <boxGeometry args={[1.6, 0.7, 0.02]} />
+          <meshPhysicalMaterial
+            color="#7ec8ff"
+            transparent
+            opacity={0.06}
+            roughness={0.05}
+            metalness={0}
+            transmission={0}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
+        </mesh>
+
+        {/* Bottom sill under windshield */}
+        <mesh position={[0, -0.34, 0.42]}>
+          <boxGeometry args={[1.5, 0.06, 0.1]} />
           {frameMat}
         </mesh>
 

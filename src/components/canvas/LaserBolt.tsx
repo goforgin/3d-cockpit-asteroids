@@ -43,20 +43,21 @@ export const LaserBolt = ({ position, velocity }: LaserProps) => {
       <mesh ref={laserRef} position={[center.x, center.y, center.z]} quaternion={quaternion}>
         <cylinderGeometry args={[0.09, 0.02, length, 8]} />
         <meshStandardMaterial
-          color="#aaffff"
+          color="#eaffff"
           emissive="#00ffff"
-          emissiveIntensity={4}
+          emissiveIntensity={6}
           roughness={0.2}
           metalness={0.8}
+          toneMapped={false}
         />
       </mesh>
       {/* Wider, faded trailing glow */}
       <mesh position={[glowCenter.x, glowCenter.y, glowCenter.z]} quaternion={quaternion}>
         <cylinderGeometry args={[0.28, 0.0, glowLength, 8]} />
         <meshBasicMaterial
-          color="#00ffff"
+          color="#66ffff"
           transparent
-          opacity={0.22}
+          opacity={0.32}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -66,9 +67,14 @@ export const LaserBolt = ({ position, velocity }: LaserProps) => {
         ref={lightRef}
         position={[position.x, position.y, position.z]}
         color="#00ffff"
-        intensity={0.8}
-        distance={14}
+        intensity={1.2}
+        distance={18}
       />
+      {/* Tip sprite/sphere */}
+      <mesh position={[position.x, position.y, position.z]}>
+        <sphereGeometry args={[0.22, 8, 8]} />
+        <meshBasicMaterial color="#00ffff" transparent opacity={0.7} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
     </>
   )
 }

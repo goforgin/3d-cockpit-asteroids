@@ -46,7 +46,34 @@ const Planet = ({ def }: { def: PlanetDef }) => {
   const cloudRef = useRef<THREE.Mesh>(null!)
   const moonOrbitRef = useRef<THREE.Group>(null!)
 
-  const bodyGeo = useMemo(() => new THREE.SphereGeometry(def.radius, 64, 64), [def.radius])
+  // Procedural banding texture cache
+  const textureCache = useMemo(() => {
+    const cache = new Map<string, THREE.CanvasTexture>()
+    return () => {
+      if (!cache.has(def.color)) {
+        const canvas = document.createElement('canvas')
+        canvas.width = 256
+        canvas.height = 128
+        const ctx = canvas.getContext('2d')
+        if (ctx) {
+          const color = new THREE.Color(def.color)
+          ctx.fillStyle = color.getStyle()
+          ctx.fillRect(0, 0, 256, 128)
+          for (let i = 0; i < 12; i++) {
+            const y = Math.random() * 128
+            const height = Math.random() * 8 + 2
+            const opacity = Math.random() * 0.15 + 0.05
+            ctx.fillStyle = `rgba(0,0,0,${opacity})`
+            ctx.fillRect(0, y, 256, height)
+          }
+          cache.set(def.color, new THREE.CanvasTexture(canvas))
+        }
+      }
+      return cache.get(def.color)!
+    }
+  }, [def.color])
+
+  const bodyGeo = useMemo(() => new THREE.SphereGeometry(def.radius, 48, 48), [def.radius])
 
   const moons = useMemo(() => {
     const out: { dist: number; r: number; color: string; phase: number; tilt: number }[] = []
@@ -75,9 +102,11 @@ const Planet = ({ def }: { def: PlanetDef }) => {
         <meshStandardMaterial
           color={def.color}
           emissive={new THREE.Color(def.emissive)}
-          emissiveIntensity={0.4}
+          emissiveIntensity={0.55}
           roughness={0.9}
           metalness={0.05}
+          flatShading={false}
+          map={textureCache()}
         />
       </mesh>
 
@@ -88,7 +117,7 @@ const Planet = ({ def }: { def: PlanetDef }) => {
           <meshStandardMaterial
             color={def.clouds}
             transparent
-            opacity={0.22}
+            opacity={0.28}
             roughness={1}
             depthWrite={false}
           />
@@ -101,7 +130,7 @@ const Planet = ({ def }: { def: PlanetDef }) => {
         <meshBasicMaterial
           color={def.atmosphere}
           transparent
-          opacity={0.14}
+          opacity={0.18}
           side={THREE.BackSide}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
@@ -112,9 +141,9 @@ const Planet = ({ def }: { def: PlanetDef }) => {
       {def.ring && (
         <group rotation={[Math.PI / 2.2, 0.3, 0]}>
           {[
-            { i: 1.35, o: 1.7, op: 0.4 },
-            { i: 1.75, o: 2.05, op: 0.28 },
-            { i: 2.1, o: 2.35, op: 0.18 },
+            { i: 1.35, o: 1.7, op: 0.5 },
+            { i: 1.75, o: 2.05, op: 0.35 },
+            { i: 2.1, o: 2.35, op: 0.22 },
           ].map((band, k) => (
             <mesh key={k}>
               <ringGeometry args={[def.radius * band.i, def.radius * band.o, 96]} />

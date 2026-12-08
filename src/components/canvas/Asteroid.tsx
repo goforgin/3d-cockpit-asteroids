@@ -44,28 +44,30 @@ export const Asteroid = ({
   // Generate geometry with vertex displacement based on asteroid ID
   const geometry = useMemo(() => {
     // Detail level based on type (higher for larger asteroids)
-    const detail = type === 'large' ? 2 : type === 'medium' ? 1 : 0
+    const detail = type === 'large' ? 3 : type === 'medium' ? 2 : 1
     
     const geo = new THREE.IcosahedronGeometry(radius, detail)
     
     // Displace vertices for irregular shape
     // Amount based on radius - larger asteroids have more pronounced features
-    const displacementAmount = radius * 0.15
+    const displacementAmount = radius * 0.18
     displaceGeometry(geo, id, displacementAmount)
     
     return geo
   }, [radius, type, id])
   
-  // Color based on type
-  const color = getAsteroidColor(type)
+  // Color based on type with seed-based variation
+  const color = getAsteroidColor(type, id)
   
   return (
     <group ref={asteroidRef} position={[position.x, position.y, position.z]}>
       <mesh geometry={geometry}>
         <meshStandardMaterial 
           color={color} 
-          roughness={0.9} 
-          metalness={0.05}
+          roughness={0.95}
+          metalness={0.08}
+          emissive={color}
+          emissiveIntensity={0.04}
           flatShading={true}
         />
       </mesh>

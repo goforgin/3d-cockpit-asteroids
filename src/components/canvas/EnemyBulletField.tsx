@@ -45,7 +45,7 @@ const Bolt = ({ bullet }: { bullet: EnemyBullet }) => {
       {/* soft glow halo */}
       <mesh>
         <sphereGeometry args={[1.5, 10, 10]} />
-        <meshBasicMaterial color={color} transparent opacity={0.25} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       <pointLight color={color} intensity={1.2} distance={10} />
     </group>

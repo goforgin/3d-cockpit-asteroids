@@ -38,6 +38,30 @@ code {
   text-shadow: 0 0 4px rgba(0, 255, 136, 0.5), 0 0 8px rgba(0, 255, 136, 0.3);
 }
 
+/* Phase 10: HUD panel styling */
+.hud-panel {
+  background: linear-gradient(180deg, rgba(0, 20, 24, 0.72), rgba(0, 0, 0, 0.82));
+  border: 1px solid rgba(0, 255, 204, 0.28);
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.08), inset 0 0 24px rgba(0, 255, 204, 0.05);
+  backdrop-filter: blur(2px);
+}
+
+.hud-title {
+  letter-spacing: 0.18em;
+  text-shadow:
+    0 0 6px rgba(0, 255, 204, 0.55),
+    0 0 18px rgba(0, 255, 136, 0.35),
+    0 0 42px rgba(0, 180, 255, 0.2);
+}
+
+@keyframes hud-pulse-border {
+  0%, 100% { border-color: rgba(0, 255, 204, 0.35); }
+  50% { border-color: rgba(0, 255, 204, 0.7); }
+}
+.hud-cta {
+  animation: hud-pulse-border 2.4s ease-in-out infinite;
+}
+
 /* --- Ship destruction overlay --- */
 @keyframes ship-hit-flash {
   0%   { opacity: 0.9; }
